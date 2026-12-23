@@ -1,13 +1,4 @@
-## Для начала
-
-Скачать все зависимости, а потом использовать одну из команд в зависимости от личных предпочтений.
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Клонировать репозиторий на жесткий диск - git clone https://github.com/Mikhail-wd/fitnesList.git
+## Зайти в папку проекта - сd fitnesList
+## Скачать зависимости - npm install
+## Запустить сервер - npm run dev
