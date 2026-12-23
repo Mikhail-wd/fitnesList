@@ -29,22 +29,22 @@ export default function ListItem(props: GymClass) {
         })
     }
 
-    // function unSub(value: number) {
-    //     setLoading(true)
-    //     setStateCheck(null)
-    //     api.cancelBooking(value).then(data => {
-    //         setSubscribeCheck(null)
-    //         setStateCheck(null)
-    //         setLoading(false)
-    //         console.log(data, props.booked)
-    //         if (data.visitsLeft !== null) {
-    //             setCounter(data.visitsLeft)
-    //         }
-    //     }).catch(error => {
-    //         setStateCheck(error.message)
-    //         setLoading(false)
-    //     })
-    // }
+    function unSub(value: number) {
+        setLoading(true)
+        setStateCheck(null)
+        api.cancelBooking(value).then(data => {
+            setSubscribeCheck(null)
+            setStateCheck(null)
+            setLoading(false)
+            console.log(data, props.booked)
+            if (data.visitsLeft !== null) {
+                setCounter(data.visitsLeft)
+            }
+        }).catch(error => {
+            setStateCheck(error.message)
+            setLoading(false)
+        })
+    }
 
     function dateFormating(value: string) {
         let date = new Date(value)
@@ -73,7 +73,7 @@ export default function ListItem(props: GymClass) {
                             Записатся
                         </ButtonNormal>
                         <ButtonNormal active={(timeStemp - currentTime <= 0) || (props.capacity - props.booked == 0) ? false : true}
-                            click={() => {}}>
+                            click={() => unSub(props.id)}>
                             Отписатся
                         </ButtonNormal> </> :
                         <ButtonNormal active={(timeStemp - currentTime <= 0) || (props.capacity - props.booked == 0) ? false : true}
